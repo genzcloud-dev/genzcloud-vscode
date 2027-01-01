@@ -1,0 +1,205 @@
+{
+  "name": "genzcloud-vscode",
+  "displayName": "GENZCLOUD",
+  "description": "Manage GENZCLOUD Developer Beta projects and deployments from Visual Studio Code.",
+  "version": "0.1.0",
+  "publisher": "genzcloud-dev",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "GENZCLOUD",
+    "deployment",
+    "hosting",
+    "cloud"
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onView:genzcloud.projects"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "GENZCLOUD runs an installed local CLI only in trusted workspaces."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Local CLI and ZIP file selection require a regular local filesystem."
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/genzcloud-dev/genzcloud-vscode.git"
+  },
+  "homepage": "https://docs.genzcloud.site/",
+  "bugs": {
+    "url": "https://github.com/genzcloud-dev/genzcloud-vscode/issues"
+  },
+  "license": "UNLICENSED",
+  "scripts": {
+    "check": "node --check extension.js && node --check lib/cli.js && node --check test/extension.test.js",
+    "test": "node --test",
+    "package": "vsce package --no-dependencies --skip-license"
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "genzcloud",
+          "title": "GENZCLOUD",
+          "icon": "media/genzcloud.svg"
+        }
+      ]
+    },
+    "views": {
+      "genzcloud": [
+        {
+          "id": "genzcloud.projects",
+          "name": "Projects"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "genzcloud.refresh",
+        "title": "Refresh Projects",
+        "category": "GENZCLOUD",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "genzcloud.login",
+        "title": "Sign In",
+        "category": "GENZCLOUD",
+        "icon": "$(account)"
+      },
+      {
+        "command": "genzcloud.health",
+        "title": "Check Platform Health",
+        "category": "GENZCLOUD"
+      },
+      {
+        "command": "genzcloud.listDeployments",
+        "title": "Load Deployments",
+        "category": "GENZCLOUD",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "genzcloud.status",
+        "title": "Deployment Status",
+        "category": "GENZCLOUD",
+        "icon": "$(info)"
+      },
+      {
+        "command": "genzcloud.logs",
+        "title": "Show Deployment Logs",
+        "category": "GENZCLOUD",
+        "icon": "$(output)"
+      },
+      {
+        "command": "genzcloud.deployZip",
+        "title": "Deploy ZIP",
+        "category": "GENZCLOUD",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "genzcloud.docs",
+        "title": "Open Documentation",
+        "category": "GENZCLOUD"
+      },
+      {
+        "command": "genzcloud.showOutput",
+        "title": "Show Output",
+        "category": "GENZCLOUD"
+      },
+      {
+        "command": "genzcloud.installCli",
+        "title": "CLI Installation Guide",
+        "category": "GENZCLOUD"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "genzcloud.refresh",
+          "when": "view == genzcloud.projects",
+          "group": "navigation@1"
+        },
+        {
+          "command": "genzcloud.login",
+          "when": "view == genzcloud.projects",
+          "group": "navigation@2"
+        },
+        {
+          "command": "genzcloud.deployZip",
+          "when": "view == genzcloud.projects",
+          "group": "navigation@3"
+        },
+        {
+          "command": "genzcloud.health",
+          "when": "view == genzcloud.projects",
+          "group": "2_status"
+        },
+        {
+          "command": "genzcloud.docs",
+          "when": "view == genzcloud.projects",
+          "group": "3_help"
+        },
+        {
+          "command": "genzcloud.showOutput",
+          "when": "view == genzcloud.projects",
+          "group": "3_help"
+        },
+        {
+          "command": "genzcloud.installCli",
+          "when": "view == genzcloud.projects",
+          "group": "3_help"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "genzcloud.listDeployments",
+          "when": "view == genzcloud.projects && viewItem == genzcloud-project",
+          "group": "inline@1"
+        },
+        {
+          "command": "genzcloud.deployZip",
+          "when": "view == genzcloud.projects && viewItem == genzcloud-project",
+          "group": "inline@2"
+        },
+        {
+          "command": "genzcloud.status",
+          "when": "view == genzcloud.projects && viewItem == genzcloud-deployment",
+          "group": "inline@1"
+        },
+        {
+          "command": "genzcloud.logs",
+          "when": "view == genzcloud.projects && viewItem == genzcloud-deployment",
+          "group": "inline@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "GENZCLOUD",
+      "properties": {
+        "genzcloud.nodePath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Optional absolute path to an installed Node.js executable (22.12+). Never resolved from a workspace."
+        },
+        "genzcloud.cliPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Optional absolute path to cli.mjs from the official globally installed @genzcloud-dev/cli package. Never resolved from a workspace."
+        }
+      }
+    }
+  }
+}
